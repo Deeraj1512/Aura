@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007057">
+<title>G-Student</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+<!-- ===== SVG ICON LIBRARY ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="ic-cap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.6 1.2 9 12 14.4l8.9-4.45V15.2h1.8V9L12 3.6zM6.8 12.5v3.6L12 18.7l5.2-2.6v-3.6L12 15.1l-5.2-2.6z"/></symbol>
+<symbol id="ic-dots9" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="5" r="2.1"/><circle cx="12" cy="5" r="2.1"/><circle cx="19" cy="5" r="2.1"/><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/><circle cx="5" cy="19" r="2.1"/><circle cx="12" cy="19" r="2.1"/><circle cx="19" cy="19" r="2.1"/></g></symbol>
+<symbol id="ic-back" viewBox="0 0 24 24"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></symbol>
+<symbol id="ic-power" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.2" r="7.2"/><path d="M12 3.2v8.4"/></g></symbol>
+<symbol id="ic-send" viewBox="0 0 24 24"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" transform="rotate(-32 12 12)"/></symbol>
+<symbol id="ic-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8.5 5.5 9.8 3.6h4.4l1.3 1.9h3A1.8 1.8 0 0 1 20.3 7.3v11a1.8 1.8 0 0 1-1.8 1.8H5.5a1.8 1.8 0 0 1-1.8-1.8v-11a1.8 1.8 0 0 1 1.8-1.8h3z"/><circle cx="12" cy="12.6" r="3.6"/></g></symbol>
+<symbol id="ic-person-ph" viewBox="0 0 96 96"><rect width="96" height="96" fill="#D7DBE0"/><circle cx="48" cy="37" r="16" fill="#F1F3F5"/><path d="M48 57c-17 0-28 9.5-28 21v18h56V78c0-11.5-11-21-28-21z" fill="#F1F3F5"/></symbol>
+<symbol id="ic-desc" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></symbol>
+<symbol id="ic-help" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></symbol>
+<symbol id="ic-medbook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h11.5A2.5 2.5 0 0 1 20 6v12a2.5 2.5 0 0 1-2.5 2.5H6a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"/><path d="M8.8 3.5v17"/><path d="M14.8 9.3v5.4M12.1 12h5.4"/></g></symbol>
+<symbol id="ic-grid4" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="7.2" height="7.2" rx="1.6"/><rect x="12.8" y="4" width="7.2" height="7.2" rx="1.6"/><rect x="4" y="12.8" width="7.2" height="7.2" rx="1.6"/><rect x="12.8" y="12.8" width="7.2" height="7.2" rx="1.6"/></g></symbol>
+<symbol id="ic-article" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.8" y="4" width="16.4" height="16" rx="2"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5.5"/></g></symbol>
+<symbol id="ic-person-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12.6a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2zm0 2.1c-4.3 0-8 2.3-8 5.2V22h16v-2.1c0-2.9-3.7-5.2-8-5.2z"/></symbol>
+<symbol id="ic-checkbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" stroke-width="1.9"/><path d="M8 12.4l2.8 2.8 5.4-5.8" stroke-width="2"/></g></symbol>
+<symbol id="ic-calgrid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.8" y="5" width="16.4" height="15.4" rx="2.4"/><path d="M3.8 9.6h16.4M8 2.8v4M16 2.8v4"/></g><g fill="currentColor"><circle cx="8.4" cy="13" r="1.15"/><circle cx="12" cy="13" r="1.15"/><circle cx="15.6" cy="13" r="1.15"/><circle cx="8.4" cy="16.6" r="1.15"/><circle cx="12" cy="16.6" r="1.15"/></g></symbol>
+<symbol id="ic-booksplit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="2.2"/><path d="M13.6 3.8v16.4"/></g><g fill="currentColor"><rect x="15.4" y="7.4" width="3.4" height="3.2" rx=".6"/><rect x="15.4" y="12.4" width="3.4" height="3.2" rx=".6"/></g></symbol>
+<symbol id="ic-chatbang" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 3.6H4.6A1.6 1.6 0 0 0 3 5.2v13.9c0 .72.86 1.09 1.39.6L8 16.4h12a1.6 1.6 0 0 0 1.6-1.6V5.2A1.6 1.6 0 0 0 20 3.6z"/><g fill="currentColor"><rect x="11.2" y="6.6" width="1.7" height="5.4" rx=".85"/><circle cx="12.05" cy="14" r="1.05"/></g></symbol>
+<symbol id="ic-openbook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.3C10.4 5 8.3 4.3 5.8 4.3H3.6v13.4h2.2c2.5 0 4.6.7 6.2 2 1.6-1.3 3.7-2 6.2-2h2.2V4.3h-2.2c-2.5 0-4.6.7-6.2 2z"/><path d="M12 6.3v13.4"/><path d="M6.8 8.6h3M6.8 11.6h3M14.2 8.6h3M14.2 11.6h3" stroke-width="1.5"/></g></symbol>
+<symbol id="ic-school" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></symbol>
+<symbol id="ic-trend" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 4.2v14.6a1 1 0 0 0 1 1h14.6"/><path d="M8.2 15.4l3.4-4.4 2.6 2.2 4.6-5.8"/></g></symbol>
+<symbol id="ic-gradedoc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.2h8.4l4.8 4.8V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5.2a2 2 0 0 1 2-2z"/><path d="M14.2 3.4v4.8H19"/></g><g fill="currentColor"><rect x="8.2" y="13.6" width="1.9" height="4.4" rx=".5"/><rect x="11.4" y="11" width="1.9" height="7" rx=".5"/><rect x="14.6" y="8.6" width="1.9" height="9.4" rx=".5"/></g></symbol>
+<symbol id="ic-bills" viewBox="0 0 24 24"><rect x="2.5" y="5" width="15" height="10" rx="2" fill="currentColor"/><circle cx="10" cy="10" r="3.1" fill="#FFFFFF"/><text x="10" y="12.7" text-anchor="middle" font-size="7.2" font-weight="700" fill="currentColor" font-family="Arial, sans-serif">$</text><path fill="currentColor" d="M20 8.6c.9.35 1.5 1.15 1.5 2.1V17c0 1.1-.9 2-2 2H6.6c-1 0-1.85-.6-2.2-1.5H18a2 2 0 0 0 2-2V8.6z"/></symbol>
+<symbol id="ic-doclines" viewBox="0 0 24 24"><rect x="4.6" y="3" width="14.8" height="18" rx="2.2" fill="currentColor"/><path d="M8.4 8h7.2M8.4 12h7.2M8.4 16h4.6" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="ic-badgefill" viewBox="0 0 24 24"><rect x="4.8" y="3" width="14.4" height="18" rx="2.4" fill="currentColor"/><rect x="8.2" y="6" width="7.6" height="6.2" rx="1" fill="#FFFFFF"/><path d="M8.4 15.6h7.2" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="ic-easel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="4.4" width="16.8" height="11" rx="1.6"/><path d="M12 2.2v2.2"/><path d="M9.6 15.4 7.6 20.4M14.4 15.4l2 5"/><path d="M7.2 12l3-3 2.2 2.2 4.2-4.2" stroke-width="1.6"/></g></symbol>
+<symbol id="ic-infobox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="4.2"/><path d="M12 11v5.6"/></g><circle cx="12" cy="8" r="1.35" fill="currentColor"/></symbol>
+<symbol id="ic-contactbook" viewBox="0 0 24 24"><rect x="4.2" y="3" width="15.6" height="18" rx="2.2" fill="currentColor"/><path d="M7.6 3v18" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="13.6" cy="9.6" r="2.1" fill="#FFFFFF"/><path d="M10.2 16.6c.5-2.1 1.8-3.3 3.4-3.3s2.9 1.2 3.4 3.3z" fill="#FFFFFF"/></symbol>
+<symbol id="ic-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5.6" y="3" width="12.8" height="18" rx="2.2"/><circle cx="12" cy="8" r="1.9"/><path d="M8.6 12.4h6.8M8.6 15.4h4.6"/></g></symbol>
+<symbol id="ic-medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="8.6" r="4.6"/><path d="M9.4 12.4 7.6 20.2l4.4-2.5 4.4 2.5-1.8-7.8"/></g></symbol>
+<symbol id="ic-fbbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="4.2"/><path d="M12 6.8v6"/></g><circle cx="12" cy="16.2" r="1.3" fill="currentColor"/></symbol>
+<symbol id="ic-formdoc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.6" y="3" width="14.8" height="18" rx="2.2"/><path d="M8.2 8h7.6M8.2 12h7.6"/></g><path fill="currentColor" d="M13.3 19.9l4.3-4.3 1.9 1.9-4.3 4.3h-1.9z"/></symbol>
+<symbol id="ic-event" viewBox="0 0 24 24"><rect x="3.6" y="4.4" width="16.8" height="16.4" rx="2.4" fill="currentColor"/><path d="M3.6 9.4h16.8" stroke="#FFFFFF" stroke-width="1.7"/><path d="M8 2.6v3.4M16 2.6v3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7" y="12.2" width="3" height="3" rx=".5" fill="#FFFFFF"/><rect x="11.8" y="12.2" width="3" height="3" rx=".5" fill="#FFFFFF"/></symbol>
+<symbol id="ic-browser" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2"/><path d="M3.2 9h17.6M9.4 9v10.8"/></g><circle cx="6" cy="6.6" r=".95" fill="currentColor"/><circle cx="8.1" cy="6.6" r=".95" fill="currentColor"/></symbol>
+<symbol id="ic-pass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5.2" y="3" width="13.6" height="18" rx="2.2"/><circle cx="12" cy="8.2" r="2"/><path d="M8.4 12.6h7.2M8.4 15.6h5"/></g></symbol>
+<symbol id="ic-pdoor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="2.4"/><path d="M8.6 16.6V7.4h3a2.6 2.6 0 1 1 0 5.2h-3"/><path d="M15.7 7.4v9.2"/></g></symbol>
+<symbol id="ic-listq" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11" fill="none"/></g><g fill="currentColor"><circle cx="4.8" cy="6.5" r="1.15"/><circle cx="4.8" cy="12" r="1.15"/><circle cx="4.8" cy="17.5" r="1.15"/></g></symbol>
+</defs>
+</svg>
+
+<!-- ===== SCREEN 1 : LOGIN ===== -->
+<section id="screen-login" class="screen">
+  <div class="login-wrap">
+    <div class="brand-row">
+      <svg width="68" height="68" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="gitamCircle"><circle cx="100" cy="100" r="96" /></clipPath>
+        </defs>
+        <g clip-path="url(#gitamCircle)">
+          <circle cx="100" cy="100" r="96" fill="#007057" />
+          <path d="M 38,6 C 65,12 88,36 95,66 C 80,44 56,28 24,24 Z" fill="#FFFFFF" />
+          <path d="M 68,2 C 92,16 110,44 112,74 C 101,48 83,26 54,14 Z" fill="#FFFFFF" />
+          <path d="M 98,2 C 118,22 128,52 125,82 C 120,54 108,28 84,10 Z" fill="#FFFFFF" />
+          <path d="M 126,8 C 140,32 144,62 136,90 C 136,62 130,34 112,14 Z" fill="#FFFFFF" />
+          <path d="M 152,20 C 160,46 158,76 146,100 C 151,72 150,44 138,22 Z" fill="#FFFFFF" />
+          <path d="M 174,40 C 176,68 168,94 152,114 C 163,88 166,62 160,38 Z" fill="#FFFFFF" />
+          <path d="M 190,66 C 186,94 172,118 152,134 C 168,112 176,88 176,62 Z" fill="#FFFFFF" />
+          <path d="M 198,96 C 188,122 170,140 146,150 C 166,134 180,114 186,90 Z" fill="#FFFFFF" />
+          <path d="M 196,128 C 180,150 158,162 134,166 C 156,154 174,138 184,118 Z" fill="#FFFFFF" />
+          <path d="M 16,28 C 44,28 70,42 84,64 C 64,48 40,40 10,44 Z" fill="#FFFFFF" />
+          <path d="M 6,52 C 34,48 60,56 76,74 C 55,62 32,58 4,68 Z" fill="#FFFFFF" />
+          <path d="M 2,78 C 28,68 54,72 70,86 C 48,78 26,80 2,94 Z" fill="#FFFFFF" />
+          <path d="M 4,106 C 24,90 44,88 58,96 C 40,96 22,104 8,122 Z" fill="#FFFFFF" />
+          <path d="M 12,134 C 26,114 40,108 50,112 C 36,116 24,128 18,148 Z" fill="#FFFFFF" />
+          <path d="M 26,160 C 34,140 44,130 52,132 C 42,140 36,152 34,170 Z" fill="#FFFFFF" />
+          <path d="M 52,82 C 62,78 72,82 78,94 C 85,108 92,126 112,126 C 132,126 154,104 176,74 C 168,112 146,144 114,158 C 134,158 158,150 182,134 C 162,162 130,180 94,180 C 62,180 42,160 44,132 C 46,112 56,96 52,82 Z" fill="#FFFFFF" />
+        </g>
+      </svg>
+      <div>
+        <div class="brand-name">GITAM</div>
+        <div class="brand-sub">DEEMED TO BE UNIVERSITY</div>
+      </div>
+    </div>
+    <h1 class="login-title">My-GITAM</h1>
+    <form class="login-form" id="login-form" autocomplete="off">
+      <input class="li-input" id="login-user" placeholder="User ID" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <input class="li-input" id="login-pass" type="password" placeholder="Password">
+      <div class="captcha-block">
+        <canvas id="captcha-canvas" width="320" height="96" title="Click to refresh"></canvas>
+        <div class="captcha-hint">Click image to refresh</div>
+        <input class="li-input" id="captcha-input" placeholder="Enter code above (case-sensitive)" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="login-error" id="login-error"></div>
+      <button class="login-btn" type="submit">LOGIN</button>
+      <div class="login-links"><a id="link-reset">Reset password</a><a id="link-cats">Contact CATS</a></div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== ONE-TIME SETUP / EDIT PROFILE MODAL ===== -->
+<div class="modal-overlay" id="setup-modal">
+  <div class="setup-panel">
+    <div class="setup-head">
+      <h2 id="setup-title">Student profile setup</h2>
+      <button class="setup-close" id="setup-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="setup-body">
+      <div class="photo-block">
+        <div class="photo-ring" id="photo-ring">
+          <svg viewBox="0 0 24 24"><use href="#ic-camera"/></svg>
+          <img id="photo-preview" alt="profile photo">
+        </div>
+        <div class="photo-req" id="photo-req">Profile photo is required to save</div>
+        <div class="photo-cap">Tap the circle to upload a photo</div>
+        <input type="file" id="photo-input" accept="image/*" class="hidden">
+      </div>
+
+      <div class="setup-card">
+        <h3>Login credentials</h3>
+        <div class="sfield"><label>User ID</label><input data-f="userId" autocapitalize="none" spellcheck="false"></div>
+        <div class="sfield"><label>Password</label><input data-f="password" type="password"></div>
+      </div>
+
+      <div class="setup-card">
+        <h3>Profile &amp; academic details</h3>
+        <div class="sfield"><label>Full Name</label><input data-f="fullname"></div>
+        <div class="sfield"><label>Roll Number</label><input data-f="regno" autocapitalize="none" spellcheck="false"></div>
+        <div class="sfield"><label>Email ID</label><input data-f="email" autocapitalize="none" spellcheck="false"></div>
+        <div class="sfield"><label>Batch</label><input data-f="batch" placeholder="e.g. 2024-2028"></div>
+        <div class="sfield"><label>Program</label><input data-f="program" placeholder="e.g. ECEVLSIT"></div>
+      </div>
+
+      <div class="setup-actions">
+        <button class="setup-save" id="setup-save" disabled>Save profile</button>
+        <button class="setup-cancel hidden" id="setup-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 2 : HOME ===== -->
+<section id="screen-home" class="screen">
+  <header class="gs-header">
+    <div class="gs-logo" id="home-logo" title="G-Student">
+      <span class="logo-g">G<svg viewBox="0 0 24 24"><use href="#ic-cap"/></svg></span>
+      <span class="logo-text">Student</span>
+    </div>
+    <div class="gs-right">
+      <button class="gs-dots" aria-label="Apps"><svg viewBox="0 0 24 24"><use href="#ic-dots9"/></svg></button>
+      <img class="gs-avatar" id="home-avatar" alt="Profile">
+    </div>
+  </header>
+  <div class="home-body">
+    <div class="home-sheet">
+      <div class="tile-grid" id="tile-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCREEN 3 : PROFILE ===== -->
+<section id="screen-profile" class="screen">
+  <header class="gs-header">
+    <div class="gs-header-title" style="font-size:20px;color:#FFFFFF;font-weight:400;letter-spacing:.3px">G-Student</div>
+    <div class="gs-right">
+      <button class="gs-dots" aria-label="Apps"><svg viewBox="0 0 24 24"><use href="#ic-dots9"/></svg></button>
+      <img class="gs-avatar" id="profile-avatar" alt="Profile">
+    </div>
+  </header>
+  <div class="profile-body">
+    <div class="page-title-row">
+      <h2>Profile</h2>
+      <button class="back-btn" id="profile-back" aria-label="Back"><svg viewBox="0 0 24 24"><use href="#ic-back"/></svg></button>
+    </div>
+    <div class="green-bar"></div>
+    <div class="form-card">
+      <div class="field"><label>Full Name</label><input readonly data-k="fullname"></div>
+      <div class="field"><label>Roll Number</label><input readonly data-k="regno"></div>
+      <div class="field"><label>Email ID</label><input readonly data-k="email"></div>
+      <div class="field"><label>Batch</label><input readonly data-k="batch"></div>
+      <div class="field"><label>Program</label><input readonly data-k="program"></div>
+      <div class="field"><label>User ID</label><input readonly data-k="userId"></div>
+    </div>
+
+    <button class="update-btn" id="update-btn">Update</button>
+  </div>
+</section>
+
+<!-- ===== SCREEN 4 : G-LEARN ===== -->
+<section id="screen-glearn" class="screen">
+  <header class="gl-header">
+    <button class="gl-menu" id="gl-menu" aria-label="Back"><svg viewBox="0 0 24 24"><use href="#ic-menu"/></svg></button>
+    <span class="gl-title">My GITAM</span>
+    <button class="gl-logout" id="gl-logout" aria-label="Logout"><svg viewBox="0 0 24 24"><use href="#ic-power"/></svg></button>
+  </header>
+  <div class="glearn-body">
+
+    <div class="gl-card">
+      <div class="gl-banner"></div>
+      <img class="gl-photo" id="gl-photo" alt="Student photo">
+      <div class="gl-name" id="gl-name"></div>
+      <div class="gl-school" id="gl-school"></div>
+      <div class="gl-email-row">
+        <span class="gl-email-badge"><svg viewBox="0 0 24 24"><use href="#ic-send"/></svg></span>
+        <span class="gl-email" id="gl-email"></span>
+      </div>
+      <div class="gl-info-grid">
+        <div class="gl-cell">
+          <div class="gl-label">UG</div>
+          <div class="gl-value" id="gl-ug"></div>
+        </div>
+        <div class="gl-cell">
+          <div class="gl-label">Batch</div>
+          <div class="gl-value" id="gl-batch"></div>
+        </div>
+        <div class="gl-cell">
+          <div class="gl-label">Sem / Sec / Hostler</div>
+          <div class="gl-value" id="gl-semsec"></div>
+        </div>
+        <div class="gl-cell mentor">
+          <div class="gl-label">Mentor</div>
+          <div class="gl-value" id="gl-mentor">Sravana Kumar Balli - 9492627421</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gl-card">
+      <div class="gl-head" style="border-bottom:1px solid var(--line)">Announcements</div>
+      <div class="gl-empty">No data available</div>
+    </div>
+
+    <div class="gl-card">
+      <div class="gl-head"><svg viewBox="0 0 24 24"><use href="#ic-calgrid"/></svg>Today's time table</div>
+      <div class="gl-tt-row">08:00 - 08:50 : Digital VLSI Design</div>
+      <div class="gl-tt-row">09:00 - 09:50 : Computer Organization and Design</div>
+      <div class="gl-tt-row">10:00 - 10:50 : Digital VLSI Design Lab</div>
+      <div class="gl-tt-row">11:00 - 11:50 : Digital VLSI Design Lab</div>
+      <div class="gl-tt-row">13:00 - 13:50 : Fundamentals of Project Management</div>
+      <div class="gl-tt-pad"></div>
+    </div>
+
+    <div class="gl-card">
+      <div class="gl-head"><svg viewBox="0 0 24 24"><use href="#ic-calgrid"/></svg>Scheduled assignments</div>
+      <div class="gl-empty">No data available</div>
+    </div>
+
+    <div class="gl-card">
+      <div class="gl-head"><svg viewBox="0 0 24 24"><use href="#ic-listq"/></svg>Current month quizzes</div>
+      <div class="gl-empty">No data available</div>
+    </div>
+
+    <h2 class="gl-courses-title">My courses</h2>
+    <div id="gl-courses"></div>
+
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
